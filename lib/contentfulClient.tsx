@@ -9,15 +9,15 @@ const {
 // This is the standard Contentful client. It fetches
 // content that has been published.
 const client = createClient({
-	space: CONTENTFUL_SPACE_ID!,
-	accessToken: CONTENTFUL_ACCESS_TOKEN!,
+	space: process.env.CONTENTFUL_SPACE_ID!,
+	accessToken: process.env.CONTENTFUL_ACCESS_TOKEN!,
 });
 
 // This is a Contentful client that's been configured
 // to fetch drafts and unpublished content.
 const previewClient = createClient({
-	space: CONTENTFUL_SPACE_ID!,
-	accessToken: CONTENTFUL_PREVIEW_ACCESS_TOKEN!,
+	space: process.env.CONTENTFUL_SPACE_ID!,
+	accessToken: process.env.CONTENTFUL_PREVIEW_ACCESS_TOKEN!,
 	host: "preview.contentful.com",
 });
 

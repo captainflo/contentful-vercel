@@ -7,11 +7,10 @@ import ComponentLookup from "@/app/components/component-look-up/component-look-u
 
 
 export default async function Home({ params }: any) {
-	const lang = 'en'; // Lang
-
+	console
 	// Fetch API CustomizedPage
 	const customizedPage = await fetchCustomizedPage({
-		preview: draftMode().isEnabled,
+		preview: (await draftMode()).isEnabled,
 		locale: params.locale,
 		slug: params.slug.join("/"),
 	});
@@ -27,7 +26,6 @@ export default async function Home({ params }: any) {
             {customizedPage &&
 				customizedPage.blocks &&
 				customizedPage.blocks.map((block, i) => {
-					block = { ...block, lang };
 					return <ComponentLookup block={block} key={i} />;
 				})}
         </div>

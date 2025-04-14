@@ -1,18 +1,30 @@
-import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
-import { Document } from '@contentful/rich-text-types'
+import { MainImageType } from '@/lib/api';
+import ContentfulImage from '@/lib/contentful-image';
+
 
 interface HeroProps {
-  title: string | Document
+  title: string ;
+  image: MainImageType;
 }
 
-export const Hero = ({ title }: HeroProps) => {
+export const Hero = ({ title, image }: HeroProps) => {
+    console.log('image', image)
   return (
     <div>
-      {typeof title === 'string' ? (
-        title
-      ) : (
-        documentToReactComponents(title)
-      )}
+        {title && <div>{title}</div>}
+                {image && <ContentfulImage
+                alt={image.fields.title || ""}
+                 className="object-cover h-full rounded-full"
+                width={48
+                }
+                height={48
+                }
+           
+                priority={true}
+                src={
+                  image.fields.file?.url
+                }
+              />}
     </div>
   )
 }
