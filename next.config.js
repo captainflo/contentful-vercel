@@ -10,4 +10,13 @@ module.exports = {
 		CONTENTFUL_PREVIEW_ACCESS_TOKEN:
 			process.env.CONTENTFUL_PREVIEW_ACCESS_TOKEN,
 	},
+  async redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/home',
+        permanent: true,
+      },
+    ]
+  },
 };
