@@ -15,8 +15,18 @@ export const RowWrapper = styled("div") <{
   padding: ${({ $gutter }) => `0px ${$gutter || '0'}px`};
 `
 
-export const RowStyle = props => {
-  const { id, gutter, className, style, align, justify } = props
+interface RowStyleProps {
+  id?: string;
+  gutter?: string;
+  className?: string;
+  style?: React.CSSProperties;
+  align?: string;
+  justify?: string;
+  children?: React.ReactNode;
+}
+
+export const RowStyle: React.FC<RowStyleProps> = (props) => {
+  const { id, gutter, className, style, align, justify, children } = props
   return (
     <RowWrapper
       id={id}
@@ -25,7 +35,7 @@ export const RowStyle = props => {
       style={style}
       className={className}
       $gutter={gutter}>
-      {props.children}
+      {children}
     </RowWrapper>
   )
 }

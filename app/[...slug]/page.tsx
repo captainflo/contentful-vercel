@@ -4,16 +4,22 @@ import { notFound } from "next/navigation";
 import ComponentLookup from "@/app/components/component-look-up/component-look-up";
 
 type PageProps = {
-	params: {
+	params: Promise<{
 		slug: string[];
 		locale?: string;
-	};
-	searchParams: { [key: string]: string | string[] | undefined };
+	}>;
+	searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-export default async function Home({ params }: PageProps) {
-	// Ensure params are properly awaited
-	const { locale = 'en-US', slug } = await Promise.resolve(params);
+export default async function Home({ params, searchParams }: PageProps) {
+	// Await both params and searchParams
+	const [resolvedParams, resolvedSearchParams] = await Promise.all([
+		params,
+		searchParams
+	]);
+	
+	const { locale = 'en-US', slug } = resolvedParams;
+	
 	// Fetch API CustomizedPage
 	const customizedPage = await fetchCustomizedPage({
 		preview: (await draftMode()).isEnabled,

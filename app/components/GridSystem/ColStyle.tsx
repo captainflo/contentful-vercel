@@ -16,8 +16,23 @@ export const ColWrapper = styled("div") <{
   right: auto;
   left: auto;
 `
-export const ColStyle = props => {
-  const { gutter, lg, md, sm, style, className, id, align, onClick, role, alt } = props
+
+interface ColStyleProps {
+  gutter?: string;
+  lg?: number;
+  md?: number;
+  sm?: number;
+  style?: React.CSSProperties;
+  className?: string;
+  id?: string;
+  align?: string;
+  onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
+  role?: string;
+  children?: React.ReactNode;
+}
+
+export const ColStyle: React.FC<ColStyleProps> = (props) => {
+  const { gutter, lg, md, sm, style, className, id, align, onClick, role, children } = props
   const largeClassName = lg ? `lg-${lg}` : ''
   const medClassName = md ? `md-${md}` : ''
   const smClassName = sm ? `sm-${sm}` : ''
@@ -31,10 +46,8 @@ export const ColStyle = props => {
       className={`${className && className} ${allClasses}`}
       $gutter={gutter}
       role={role}
-      alt={alt}
-      // @ts-ignore
-      onClick={onClick ? e => onClick(e) : null}>
-      {props.children}
+      onClick={onClick}>
+      {children}
     </ColWrapper>
   )
 }
