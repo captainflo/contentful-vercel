@@ -3,12 +3,13 @@ import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import ComponentLookup from "@/app/components/component-look-up/component-look-up";
 
-interface PageProps {
+type PageProps = {
 	params: {
-		locale?: string;
 		slug: string[];
+		locale?: string;
 	};
-}
+	searchParams: { [key: string]: string | string[] | undefined };
+};
 
 export default async function Home({ params }: PageProps) {
 	// Ensure params are properly awaited
@@ -33,7 +34,5 @@ export default async function Home({ params }: PageProps) {
 					return <ComponentLookup block={block} key={i} />;
 				})}
         </div>
-			
-
 	);
 }
