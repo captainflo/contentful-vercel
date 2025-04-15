@@ -1,4 +1,4 @@
-import { MainImageType } from "../types/types";
+import { Block, MainImageType } from "@/app/types";
 import contentfulClient from "./contentfulClient";
 
 // Interface Custom Page
@@ -9,13 +9,13 @@ interface CustomizedPageEntryType {
     metaDescription?: string;
     metaImage?: MainImageType;
     robots?: string[];
-    blocks?: any[];
+    blocks?: Block;
 }
 
 // A function to transform a Contentful Custom Page post
 // into our own Custom Page object.
 export function parseContentfulCustomizedPage(
-    customizedPageEntry?
+    customizedPageEntry: any
 ): CustomizedPageEntryType | null {
     if (!customizedPageEntry) {
         return null;

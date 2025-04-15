@@ -1,18 +1,23 @@
-
-
 import { fetchCustomizedPage } from "@/lib/api";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import ComponentLookup from "@/app/components/component-look-up/component-look-up";
 
+interface PageProps {
+	params: {
+		locale?: string;
+		slug: string[];
+	};
+}
 
-export default async function Home({ params }: any) {
-	console
+export default async function Home({ params }: PageProps) {
+	// Ensure params are properly awaited
+	const { locale = 'en-US', slug } = await Promise.resolve(params);
 	// Fetch API CustomizedPage
 	const customizedPage = await fetchCustomizedPage({
 		preview: (await draftMode()).isEnabled,
-		locale: params.locale,
-		slug: params.slug.join("/"),
+		locale,
+		slug: slug.join("/"),
 	});
 
 	if (!customizedPage) {
@@ -20,7 +25,6 @@ export default async function Home({ params }: any) {
 		// tell Next.js to render a 404 page.
 		return notFound();
 	}	
-    console.log('customizedPage', customizedPage);
 	return (
         <div>
             {customizedPage &&

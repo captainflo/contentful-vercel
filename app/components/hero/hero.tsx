@@ -1,30 +1,24 @@
-import { MainImageType } from '@/lib/api';
-import ContentfulImage from '@/lib/contentful-image';
+import ModelB from './model/modelB';
+import ModelC from './model/modelC';
+import ModelA from './model/modelA';
+import { MainImageType } from '@/app/types';
 
 
 interface HeroProps {
-  title: string ;
+  title: string;
   image: MainImageType;
+  type: string;
+  description?: any;
 }
 
-export const Hero = ({ title, image }: HeroProps) => {
-    console.log('image', image)
+export const Hero = (props: HeroProps) => {
+  const {type} = props
+  console.log('props', props)
   return (
     <div>
-        {title && <div>{title}</div>}
-                {image && <ContentfulImage
-                alt={image.fields.title || ""}
-                 className="object-cover h-full rounded-full"
-                width={48
-                }
-                height={48
-                }
-           
-                priority={true}
-                src={
-                  image.fields.file?.url
-                }
-              />}
+        {type === 'model-A' && <ModelA {...props} />}
+        {type === 'model-B' && <ModelB {...props} />}
+        {type === 'model-C' && <ModelC {...props} />}
     </div>
   )
 }
