@@ -1,5 +1,5 @@
 import contentfulClient from "./contentfulClient";
-import { MainImageType } from '@/app/types';
+import { MainImageType, HeaderTab } from '@/app/types';
 
 
 
@@ -65,4 +65,45 @@ export async function fetchCustomizedPage({
       });
   return parseContentfulCustomizedPage(customizedPageResult);
 
+}
+
+
+export async function fetchNavigation({ preview, locale, name }: { preview: boolean, locale: string, name: string }) {
+  const contentful = contentfulClient({ preview });
+  const navbar = await contentful.getEntries({
+    content_type: "header",
+    include: 2,
+    limit: 1000,
+    locale: locale === "en" ? "en-US" : locale
+  });
+
+  if (!navbar.items[0]) {
+    return null;
+  }
+
+  const headerData = navbar.items[0].fields;
+  const tabs = Array.isArray(headerData.tabs) ? headerData.tabs : null;
+  console.log('Tabs:', tabs);
+  return {
+    logo: headerData.logo,
+    linkLogo: headerData.linkLogo,
+    tabs: parseContentfulNavbar(tabs)
+  };
+}
+
+// A function to transform a Contentful Navbar into our own Navbar object.
+export function parseContentfulNavbar(navigation: any[] | null | undefined): HeaderTab[] | null {
+  if (!navigation || !Array.isArray(navigation)) {
+    return null;
+  }
+  return navigation.map((nav) => ({
+    sys: {
+      id: nav.sys.id,
+      type: nav.sys.type
+    },
+    fields: {
+      label: nav.fields?.label || '',
+      link: nav.fields?.links?.[0]?.fields?.link || ''
+    }
+  }));
 }

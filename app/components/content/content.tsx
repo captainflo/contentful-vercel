@@ -8,7 +8,12 @@ import styled from 'styled-components';
 interface ContentProps {
   title: string;
   image: MainImageType;
-  text: any;
+  text: {
+    fields: {
+      text: string;
+      size: string;
+    };
+  };
   secondText: string;
 }
 
@@ -50,7 +55,7 @@ export const Content = ({ title, image, text, secondText }: ContentProps) => {
           />
         </ImageContainer>
       )}
-      {text && (
+      {text && text.fields && (
         <div>
           <Text text={text.fields.text} size={text.fields.size} />
         </div>
