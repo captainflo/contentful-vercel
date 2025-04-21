@@ -13,7 +13,7 @@ interface HeroProps {
 
 export const Hero = (props: HeroProps) => {
   const {type} = props
-  console.log('props', props)
+
   return (
     <div>
         {type === 'model-A' && <ModelA {...props} />}

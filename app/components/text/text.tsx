@@ -8,11 +8,13 @@ interface TextProps {
 }
 
 const TextContainer = styled.div`
-  background-color: red;
+  color: #333;
+  line-height: 1.5;
 `;
 
 const TextContent = styled.div<{ mobile: string; tablet: string; desktop: string }>`
   font-size: ${props => props.mobile}px;
+  color: inherit;
   
   @media (min-width: 768px) {
     font-size: ${props => props.tablet}px;

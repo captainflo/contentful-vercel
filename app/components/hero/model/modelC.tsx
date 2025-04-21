@@ -3,6 +3,7 @@ import * as Styles from '../heroStyles'
 import ContainerStyle from '@/app/components/GridSystem/ContainerStyle'
 import ContentfulImage from '@/lib/contentful-image'
 import { MainImageType } from '@/app/types'
+import CTA from '@/app/components/cta/cta'
 
 
 // uses an interface for type checking.
@@ -10,10 +11,11 @@ interface ModelCProps {
   title?: string
   image?: MainImageType
   description?: any
+  cta?: any
 }
 
 /* Model C - HeroBanner */
-export const ModelC = ({ image, title, description }: ModelCProps) => {
+export const ModelC = ({ image, title, description, cta }: ModelCProps) => {
   return (
     <Styles.Hero>
       <ContainerStyle id="model-C">
@@ -24,6 +26,7 @@ export const ModelC = ({ image, title, description }: ModelCProps) => {
               {description}
             </div>
           )}
+          {cta && <CTA cta={cta} />}
         </div>
         <div className="image-wrapper">
           {image && (
