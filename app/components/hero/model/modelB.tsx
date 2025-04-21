@@ -4,12 +4,14 @@ import ContainerStyle from '@/app/components/GridSystem/ContainerStyle'
 import ContentfulImage from '@/lib/contentful-image'
 import { MainImageType } from '@/app/types'
 import CTA from '@/app/components/cta/cta'
+import Text from '../../text/text'
 
 // uses an interface for type checking.
 interface ModelBProps {
   title?: string
   image?: MainImageType
   description?: any
+  heading?: any;
   cta?: {
     fields?: {
       text?: string
@@ -19,12 +21,12 @@ interface ModelBProps {
 }
 
 /* Model B - HeroBanner */
-export const ModelB = ({ image, title, description, cta }: ModelBProps) => {
-  console.log('CTA Object:', cta);
+export const ModelB = ({ image, heading, description, cta }: ModelBProps) => {
 
-  const mediaUrl = image?.fields?.file?.url ? `https:${image.fields.file.url}` : '';
+  const mediaUrl = image?.fields?.file?.url ;
   const contentType = image?.fields?.file?.contentType;
   const isVideo = contentType?.includes('video');
+
 
   return (
     <Styles.Hero>
@@ -44,20 +46,20 @@ export const ModelB = ({ image, title, description, cta }: ModelBProps) => {
                 Your browser does not support the video tag.
               </video>
             ) : (
-              <div 
-                className="background-image" 
-                style={{ backgroundImage: `url(${mediaUrl})` }}
+              <ContentfulImage
+                alt={image.fields.title || ""}
+                width={image.fields.file?.details.image?.width || 800}
+                height={image.fields.file?.details.image?.height || 600}
+                src={mediaUrl}
+                priority
               />
             )}
           </Styles.BackgroundMedia>
         )}
         <div className="content-wrapper">
-          {title && <div className="title">{title}</div>}
-          {description && (
-            <div className="description">
-              {description}
-            </div>
-          )}
+          {heading && <Text {...heading.fields} />}
+          {description && <Text {...description.fields} />}
+          {/* {description && <Text {...description} />} */}
           {cta?.fields?.text && cta?.fields?.link && (
             <CTA text={cta.fields.text} link={cta.fields.link} />
           )}

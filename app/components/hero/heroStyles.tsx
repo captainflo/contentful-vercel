@@ -96,13 +96,18 @@ export const Hero = styled("div") <{
 				margin-bottom: 1rem;
 				text-align: center;
 			}
-
-			img {
-				width: 100%;
-				height: auto;
-				max-width: 100%;
-				object-fit: contain;
-			}
+		}
+		.media-wrapper{
+		justify-content: center;
+		align-items: center;
+		display: flex;
+		position: relative;
+		overflow: hidden;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		transform: translateX(100px);
+		animation: slideInRight 1s ease forwards;	
 		}
 	}
 
@@ -125,30 +130,6 @@ export const Hero = styled("div") <{
 			max-width: 800px;
 			margin: 0 auto;
 
-			.title {
-				color: #F8F0DB;
-				text-align: center;
-				font-family: var(--font-sandals-slab);
-				font-size: 19px;
-				font-style: normal;
-				font-weight: 400;
-				line-height: 180%;
-				letter-spacing: 7.6px;
-				text-transform: uppercase;
-				margin-bottom: 16px;
-			}
-
-			.description {
-				color: #F9F0D9;
-				text-align: center;
-				font-family: var(--font-sandals-slab);
-				font-size: 60px;
-				font-style: normal;
-				font-weight: 400;
-				line-height: 120%;
-				margin-bottom: 2rem;
-			}
-
 			.cta-button {
 				display: inline-block;
 				padding: 1rem 2rem;
@@ -159,7 +140,7 @@ export const Hero = styled("div") <{
 				text-decoration: none;
 				font-family: var(--font-sandals-slab);
 				font-size: 16px;
-				transition: background 0.3s ease;
+				
 
 				&:hover {
 					background: rgba(255, 255, 255, 0.15);
@@ -169,60 +150,14 @@ export const Hero = styled("div") <{
 
 		@media (max-width: 1200px) {
 			height: 500px;
-
-			.content-wrapper {
-				.description {
-					font-size: 48px;
-				}
-			}
 		}
 
 		@media (max-width: 768px) {
 			height: 400px;
-
-			.content-wrapper {
-				padding: 1rem;
-
-				.title {
-					color: #F8F0DB;
-					font-family: var(--font-sandals-slab);
-					font-size: 11px;
-					font-style: normal;
-					font-weight: 400;
-					line-height: 120%;
-					letter-spacing: 4.4px;
-					text-transform: uppercase;
-				}
-
-				.description {
-					color: var(--Primary-SB-Sand, #F9F0D9);
-					font-family: var(--font-sandals-slab);
-					font-size: 32px;
-					font-style: normal;
-					font-weight: 400;
-					line-height: 120%;
-				}
-
-				.cta-button {
-					padding: 0.8rem 1.6rem;
-					font-size: 14px;
-				}
-			}
 		}
 
 		@media (max-width: 480px) {
 			height: 300px;
-
-			.content-wrapper {
-				.title {
-					font-size: 11px;
-					letter-spacing: 4.4px;
-				}
-
-				.description {
-					font-size: 32px;
-				}
-			}
 		}
 	}
 
@@ -236,7 +171,7 @@ export const Hero = styled("div") <{
 		gap: 2rem;
 		padding: 2rem;
 		height: auto;
-		background-color: #f5f5f5;
+
 
 		@media (max-width: 768px) {
 			flex-direction: column-reverse;
@@ -252,20 +187,6 @@ export const Hero = styled("div") <{
 			opacity: 0;
 			transform: translateX(100px);
 			animation: slideInRight 1s ease forwards;
-
-			.title {
-				font-size: 2.5rem;
-				font-weight: bold;
-				margin-bottom: 1.5rem;
-				color: #333;
-			}
-
-			.description {
-				font-size: 1.2rem;
-				line-height: 1.6;
-				color: #666;
-				margin-bottom: 2rem;
-			}
 		}
 
 		.image-wrapper {
@@ -294,7 +215,7 @@ export const Hero = styled("div") <{
 				left: -10px;
 				right: -10px;
 				bottom: -10px;
-				background: linear-gradient(45deg, #f5f5f5, #e0e0e0);
+				box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 				z-index: -1;
 				border-radius: 12px;
 			}

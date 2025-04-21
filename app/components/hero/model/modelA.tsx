@@ -6,41 +6,65 @@ import ColStyle from '@/app/components/GridSystem/ColStyle'
 import ContentfulImage from '@/lib/contentful-image'
 import { MainImageType } from '@/app/types'
 import CTA from '@/app/components/cta/cta'
-
+import Text from '../../text/text'
 
 // uses an interface for type checking.
 interface ModelAProps {
   title?: string
   image?: MainImageType
   description?: any
-  cta?: any
+  heading?: any;
+  cta?: {
+    fields?: {
+      text?: string
+      link?: string
+    }
+  }
 }
 
 /* Model A - HeroBanner */
-export const ModelA = ({ image, title, description, cta }: ModelAProps) => {
+export const ModelA = ({ image, heading, description, cta }: ModelAProps) => {
+  const mediaUrl = image?.fields?.file?.url ;
+  const contentType = image?.fields?.file?.contentType;
+  const isVideo = contentType?.includes('video');
+
   return (
     <Styles.Hero>
       <ContainerStyle id="model-A">
-        <RowStyle className="row-model-A">
-          <ColStyle lg={12} md={12} sm={12}>
-            <div className="wrapper-text">
-              {title && <div className="title">{title}</div>}
-              {description && (
-                <div className="description">
-                  {description}
-                </div>
+            <div className="content-wrapper">
+                        {heading && <Text {...heading.fields} />}
+                        {description && <Text {...description.fields} />}
+              {cta?.fields?.text && cta?.fields?.link && (
+                <CTA text={cta.fields.text} link={cta.fields.link} />
               )}
-              {cta && <CTA cta={cta} />}
-              {image && <ContentfulImage
-                alt={image.fields.title || ""}
-                width={image.fields.file?.details.image?.width || 400}
-                height={image.fields.file?.details.image?.height || 400}
-                src={image.fields.file?.url || ""}
-                priority
-              />}
             </div>
-          </ColStyle>
-        </RowStyle>
+
+        {mediaUrl && (
+        <>
+            {isVideo ? (
+              <video
+                className="background-video"
+                autoPlay
+                loop
+                muted
+                playsInline
+                style={{ width: '100%', height: '100%' }}
+              >
+                <source src={mediaUrl} type={contentType} />
+                Your browser does not support the video tag.
+              </video>
+            ) : (
+                 <ContentfulImage
+                         alt={image?.fields.title || ""}
+                         width={image?.fields.file?.details.image?.width || 800}
+                         height={image?.fields.file?.details.image?.height || 600}
+                         src={mediaUrl}
+                         priority
+                       />
+            )}
+</>
+        )}
+
       </ContainerStyle>
     </Styles.Hero>
   )
