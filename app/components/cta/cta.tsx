@@ -1,15 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
-import Text from '../text/text'; // Import the Text component
+import Text from '../text/text'; 
 import { CTA as CTAType } from '@/app/types';
 
 
 
 interface Props {
   cta?: CTAType;
-  text?: any; // Adjusted to handle the Contentful text object
+  text?: any;
   link?: string;
-  variant?: 'primary' | 'secondary';
 }
 
 const CTA: React.FC<Props> = ({ text, link }) => {

@@ -6,14 +6,14 @@ interface TextProps {
   $tablet?: string;
   $desktop?: string;
   $color?: string;
-  $backgroundColor?: string; // New background color prop
+  $backgroundColor?: string; 
   $fontFamily?: string;
-  $desktopLetterSpacing?: string; // Letter-spacing for desktop
-  $tabletLetterSpacing?: string;  // Letter-spacing for tablet
-  $mobileLetterSpacing?: string;  // Letter-spacing for mobile
+  $desktopLetterSpacing?: string; 
+  $tabletLetterSpacing?: string;  
+  $mobileLetterSpacing?: string;  
   $letterSpacing?: string;
   $textTransform?: string;
-  $textAlign?: string; // New text-align prop
+  $textAlign?: string; 
   $desktopPaddingTop?: string;
   $desktopPaddingRight?: string;
   $desktopPaddingBottom?: string;
@@ -38,13 +38,13 @@ interface TextProps {
   $mobileMarginRight?: string;
   $mobileMarginBottom?: string;
   $mobileMarginLeft?: string;
-  $borderRadius?: string; // New border-radius prop
-  $backdropFilter?: string; // New backdrop-filter prop
-  $hoverBackgroundColor?: string; // New hover background color prop
-  $hoverTextColor?: string; // New hover text color prop
-  $width?: string; // Width prop
-  $height?: string; // Height prop
-  $border?: string; // New border prop
+  $borderRadius?: string; 
+  $backdropFilter?: string; 
+  $hoverBackgroundColor?: string; 
+  $hoverTextColor?: string; 
+  $width?: string; 
+  $height?: string; 
+  $border?: string; 
 }
 
 // Use the interface in the styled component
@@ -98,6 +98,7 @@ export const Text = styled.div<TextProps>`
     margin-right: ${({ $tabletMarginRight }) => ($tabletMarginRight === 'auto' ? 'auto' : `${$tabletMarginRight || '0'}px`)};
     margin-bottom: ${({ $tabletMarginBottom }) => ($tabletMarginBottom === 'auto' ? 'auto' : `${$tabletMarginBottom || '0'}px`)};
     margin-left: ${({ $tabletMarginLeft }) => ($tabletMarginLeft === 'auto' ? 'auto' : `${$tabletMarginLeft || '0'}px`)};
+    font-size: ${({ $tablet }) => $tablet && `${$tablet}px`};
   }
 
   // Mobile styles
@@ -111,6 +112,7 @@ export const Text = styled.div<TextProps>`
     margin-right: ${({ $mobileMarginRight }) => ($mobileMarginRight === 'auto' ? 'auto' : `${$mobileMarginRight || '0'}px`)};
     margin-bottom: ${({ $mobileMarginBottom }) => ($mobileMarginBottom === 'auto' ? 'auto' : `${$mobileMarginBottom || '0'}px`)};
     margin-left: ${({ $mobileMarginLeft }) => ($mobileMarginLeft === 'auto' ? 'auto' : `${$mobileMarginLeft || '0'}px`)};
+    font-size: ${({ $mobile }) => $mobile && `${$mobile}px`};
   }
 `;
 
