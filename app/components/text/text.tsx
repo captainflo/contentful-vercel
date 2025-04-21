@@ -8,7 +8,7 @@ interface TextProps {
   color?: string;
   backgroundColor?: string; 
   fontFamily?: string;
-  letterSpacing?: string;
+  letterSpacing?: string; 
   textTransform?: string;
   textAlign?: string; 
   padding?: string; 
@@ -46,16 +46,28 @@ export default function Text({
     ? size.split(',').map(value => value.trim())
     : ['16', '14', '12']; // Default values for SSR and CSR
 
-  // Parse padding shorthand
-  const [paddingTop, paddingRight, paddingBottom, paddingLeft] = padding
-    ? padding.split(',').map(value => value.trim())
-    : ['0', '0', '0', '0']; // Default values for SSR and CSR
+  // Parse padding shorthand for desktop, tablet, and mobile
+  const [desktopPadding, tabletPadding, mobilePadding] = padding
+    ? padding.split('|').map(breakpoint => breakpoint.trim())
+    : ['0,0,0,0', '0,0,0,0', '0,0,0,0']; // Default values
 
+  const [desktopPaddingTop, desktopPaddingRight, desktopPaddingBottom, desktopPaddingLeft] = desktopPadding.split(',').map(value => value.trim());
+  const [tabletPaddingTop, tabletPaddingRight, tabletPaddingBottom, tabletPaddingLeft] = tabletPadding.split(',').map(value => value.trim());
+  const [mobilePaddingTop, mobilePaddingRight, mobilePaddingBottom, mobilePaddingLeft] = mobilePadding.split(',').map(value => value.trim());
 
-  // Parse margin shorthand
-  const [marginTop, marginRight, marginBottom, marginLeft] = margin
-    ? margin.split(',').map(value => value.trim())
-    : ['0', '0', '0', '0']; // Default values for SSR and CSR
+  // Parse margin shorthand for desktop, tablet, and mobile
+  const [desktopMargin, tabletMargin, mobileMargin] = margin
+    ? margin.split('|').map(breakpoint => breakpoint.trim())
+    : ['0,0,0,0', '0,0,0,0', '0,0,0,0']; // Default values
+
+  const [desktopMarginTop, desktopMarginRight, desktopMarginBottom, desktopMarginLeft] = desktopMargin.split(',').map(value => value.trim());
+  const [tabletMarginTop, tabletMarginRight, tabletMarginBottom, tabletMarginLeft] = tabletMargin.split(',').map(value => value.trim());
+  const [mobileMarginTop, mobileMarginRight, mobileMarginBottom, mobileMarginLeft] = mobileMargin.split(',').map(value => value.trim());
+
+  // Parse letterSpacing for desktop, tablet, and mobile
+  const [desktopLetterSpacing, tabletLetterSpacing, mobileLetterSpacing] = letterSpacing
+    ? letterSpacing.split('|').map(value => value.trim())
+    : ['0px', '0px', '0px']; // Default values
 
   return (
     <div>
@@ -69,17 +81,41 @@ export default function Text({
           $color={color}
           $backgroundColor={backgroundColor} 
           $fontFamily={fontFamily}
-          $letterSpacing={letterSpacing}
+          $desktopLetterSpacing={desktopLetterSpacing}
+          $tabletLetterSpacing={tabletLetterSpacing}
+          $mobileLetterSpacing={mobileLetterSpacing}
           $textTransform={textTransform}
           $textAlign={textAlign} 
-          $paddingTop={paddingTop}
-          $paddingRight={paddingRight}
-          $paddingBottom={paddingBottom}
-          $paddingLeft={paddingLeft}
-          $marginTop={marginTop}
-          $marginRight={marginRight}
-          $marginBottom={marginBottom}
-          $marginLeft={marginLeft}
+          // Desktop padding
+          $desktopPaddingTop={desktopPaddingTop}
+          $desktopPaddingRight={desktopPaddingRight}
+          $desktopPaddingBottom={desktopPaddingBottom}
+          $desktopPaddingLeft={desktopPaddingLeft}
+          // Tablet padding
+          $tabletPaddingTop={tabletPaddingTop}
+          $tabletPaddingRight={tabletPaddingRight}
+          $tabletPaddingBottom={tabletPaddingBottom}
+          $tabletPaddingLeft={tabletPaddingLeft}
+          // Mobile padding
+          $mobilePaddingTop={mobilePaddingTop}
+          $mobilePaddingRight={mobilePaddingRight}
+          $mobilePaddingBottom={mobilePaddingBottom}
+          $mobilePaddingLeft={mobilePaddingLeft}
+          // Desktop margin
+          $desktopMarginTop={desktopMarginTop}
+          $desktopMarginRight={desktopMarginRight}
+          $desktopMarginBottom={desktopMarginBottom}
+          $desktopMarginLeft={desktopMarginLeft}
+          // Tablet margin
+          $tabletMarginTop={tabletMarginTop}
+          $tabletMarginRight={tabletMarginRight}
+          $tabletMarginBottom={tabletMarginBottom}
+          $tabletMarginLeft={tabletMarginLeft}
+          // Mobile margin
+          $mobileMarginTop={mobileMarginTop}
+          $mobileMarginRight={mobileMarginRight}
+          $mobileMarginBottom={mobileMarginBottom}
+          $mobileMarginLeft={mobileMarginLeft}
           $borderRadius={borderRadius} 
           $backdropFilter={backdropFilter} 
           $width={width} 

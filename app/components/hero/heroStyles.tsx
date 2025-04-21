@@ -89,13 +89,6 @@ export const Hero = styled("div") <{
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-
-			.title {
-				font-size: 2rem;
-				font-weight: bold;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
 		}
 		.media-wrapper{
 		justify-content: center;
@@ -130,22 +123,6 @@ export const Hero = styled("div") <{
 			max-width: 800px;
 			margin: 0 auto;
 
-			.cta-button {
-				display: inline-block;
-				padding: 1rem 2rem;
-				border-radius: 75px;
-				background: rgba(255, 255, 255, 0.10);
-				backdrop-filter: blur(15px);
-				color: white;
-				text-decoration: none;
-				font-family: var(--font-sandals-slab);
-				font-size: 16px;
-				
-
-				&:hover {
-					background: rgba(255, 255, 255, 0.15);
-				}
-			}
 		}
 
 		@media (max-width: 1200px) {

@@ -29,34 +29,34 @@ export const ModelC = ({ image, cta, heading, description }: ModelCProps) => {
         <div className="content-wrapper">
           {heading && <Text {...heading.fields} />}
           {description && <Text {...description.fields} />}
-          {cta && <CTA cta={cta} />}
+          {cta && (<CTA {...cta.fields} />)}
         </div>
         <div className="image-wrapper">
           {mediaUrl && (
-                          <div className="media-wrapper">
-                            {isVideo ? (
-                              <video
-                                className="background-video"
-                                autoPlay
-                                loop
-                                muted
-                                playsInline
-                                style={{ width: '100%', height: '100%' }}
-                              >
-                                <source src={mediaUrl} type={contentType} />
-                                Your browser does not support the video tag.
-                              </video>
-                            ) : (
-                              <ContentfulImage
-                                alt={image?.fields.title || ""}
-                                width={image?.fields.file?.details.image?.width }
-                                height={image?.fields.file?.details.image?.height}
-                                src={mediaUrl}
-                   
-                              />
-                            )}
-                          </div>
-                        )}
+            <div className="media-wrapper">
+              {isVideo ? (
+                <video
+                  className="background-video"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  style={{ width: '100%', height: '100%' }}
+                >
+                  <source src={mediaUrl} type={contentType} />
+                  Your browser does not support the video tag.
+                </video>
+              ) : (
+                <ContentfulImage
+                  alt={image?.fields.title || ""}
+                  width={image?.fields.file?.details.image?.width }
+                  height={image?.fields.file?.details.image?.height}
+                  src={mediaUrl}
+      
+                />
+              )}
+            </div>
+          )}
         </div>
       </ContainerStyle>
     </Styles.Hero>

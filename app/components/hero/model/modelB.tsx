@@ -59,10 +59,7 @@ export const ModelB = ({ image, heading, description, cta }: ModelBProps) => {
         <div className="content-wrapper">
           {heading && <Text {...heading.fields} />}
           {description && <Text {...description.fields} />}
-          {/* {description && <Text {...description} />} */}
-          {cta?.fields?.text && cta?.fields?.link && (
-            <CTA text={cta.fields.text} link={cta.fields.link} />
-          )}
+          {cta && (<CTA {...cta.fields} />)}
         </div>
       </ContainerStyle>
     </Styles.Hero>
