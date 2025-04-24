@@ -55,9 +55,13 @@ export const Text = styled.div<TextProps>`
   font-family: ${({ $fontFamily }) =>
     $fontFamily === 'Sandals Bold'
       ? 'var(--font-sandals-bold)'
-      : $fontFamily === 'Sandals Regular'
+      : $fontFamily === 'Sandals Slab'
       ? 'var(--font-sandals-slab)'
-      : 'var(--font-inter)'};
+      : $fontFamily === 'Sandals Regular'
+      ? 'var(--font-sandals-regular)'
+      : $fontFamily === 'Sandals Script'
+      ? 'var(--font-sandals-script)'
+      : 'var(--font-sandals-regular)'};
   text-transform: ${({ $textTransform }) => $textTransform || 'none'};
   text-align: ${({ $textAlign }) => $textAlign || 'left'};
 
