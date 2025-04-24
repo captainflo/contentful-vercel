@@ -42,9 +42,15 @@ interface TextProps {
   $backdropFilter?: string; 
   $hoverBackgroundColor?: string; 
   $hoverTextColor?: string; 
-  $width?: string; 
-  $height?: string; 
-  $border?: string; 
+  $border?: string;
+  $desktopWidth?: string;
+  $desktopHeight?: string;
+  $tabletWidth?: string;
+  $tabletHeight?: string;
+  $mobileWidth?: string;
+  $mobileHeight?: string;
+  $hoverBorder?: string;
+  $hoverIconColor ?: string;
 }
 
 // Use the interface in the styled component
@@ -61,7 +67,7 @@ export const Text = styled.div<TextProps>`
       ? 'var(--font-sandals-regular)'
       : $fontFamily === 'Sandals Script'
       ? 'var(--font-sandals-script)'
-      : 'var(--font-sandals-regular)'};
+      : 'var(--font-inter)'};
   text-transform: ${({ $textTransform }) => $textTransform || 'none'};
   text-align: ${({ $textAlign }) => $textAlign || 'left'};
 
@@ -82,13 +88,15 @@ export const Text = styled.div<TextProps>`
 
   border-radius: ${({ $borderRadius }) => ($borderRadius ? `${$borderRadius}px` : '0px')}; 
   backdrop-filter: ${({ $backdropFilter }) => $backdropFilter || 'none'}; 
-  width: ${({ $width }) => ($width ? `${$width}px` : 'auto')}; 
-  height: ${({ $height }) => ($height ? `${$height}px` : 'auto')}; 
-  border: ${({ $border }) => $border || 'none'}; // Apply border
+
+  width: ${({ $desktopWidth }) => ($desktopWidth === 'auto' ? 'auto' : `${$desktopWidth || '0'}px`)};
+  height: ${({ $desktopHeight }) => ($desktopHeight === 'auto' ? 'auto' : `${$desktopHeight || '0'}px`)};
+  border: ${({ $border }) => $border || 'none'};
 
   &:hover {
     background: ${({ $hoverBackgroundColor, $backgroundColor }) => $hoverBackgroundColor || $backgroundColor}; 
     color: ${({ $hoverTextColor, $color }) => $hoverTextColor || $color}; 
+    border: ${({ $hoverBorder, $border }) => $hoverBorder || $border || 'none'};
   }
 
   // Tablet styles
@@ -103,6 +111,8 @@ export const Text = styled.div<TextProps>`
     margin-bottom: ${({ $tabletMarginBottom }) => ($tabletMarginBottom === 'auto' ? 'auto' : `${$tabletMarginBottom || '0'}px`)};
     margin-left: ${({ $tabletMarginLeft }) => ($tabletMarginLeft === 'auto' ? 'auto' : `${$tabletMarginLeft || '0'}px`)};
     font-size: ${({ $tablet }) => $tablet && `${$tablet}px`};
+    width: ${({ $tabletWidth }) => ($tabletWidth === 'auto' ? 'auto' : `${$tabletWidth || '0'}px`)};
+    height: ${({ $tabletHeight }) => ($tabletHeight === 'auto' ? 'auto' : `${$tabletHeight || '0'}px`)};
   }
 
   // Mobile styles
@@ -117,6 +127,8 @@ export const Text = styled.div<TextProps>`
     margin-bottom: ${({ $mobileMarginBottom }) => ($mobileMarginBottom === 'auto' ? 'auto' : `${$mobileMarginBottom || '0'}px`)};
     margin-left: ${({ $mobileMarginLeft }) => ($mobileMarginLeft === 'auto' ? 'auto' : `${$mobileMarginLeft || '0'}px`)};
     font-size: ${({ $mobile }) => $mobile && `${$mobile}px`};
+    width: ${({ $mobileWidth }) => ($mobileWidth === 'auto' ? 'auto' : `${$mobileWidth || '0'}px`)};
+    height: ${({ $mobileHeight }) => ($mobileHeight === 'auto' ? 'auto' : `${$mobileHeight || '0'}px`)};
   }
 `;
 

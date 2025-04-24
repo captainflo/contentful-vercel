@@ -12,7 +12,6 @@ export const metadata = {
   description: `This is a blog built with Next.js and ${CMS_NAME}.`,
 };
 
-
 export default async function RootLayout({
   children,
 }: {

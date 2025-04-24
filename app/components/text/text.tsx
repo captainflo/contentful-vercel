@@ -1,6 +1,8 @@
 'use client';
 
+import { MainImageType } from '@/app/types';
 import * as Styles from './textStyles';
+import ContentfulImage from '@/lib/contentful-image';
 
 interface TextProps {
   text: string;
@@ -9,8 +11,8 @@ interface TextProps {
   backgroundColor?: string; 
   fontFamily?: string;
   letterSpacing?: string; 
-  textTransform?: string;
-  textAlign?: string; 
+  textTransform?: string; 
+  textAlign?: string;    
   padding?: string; 
   margin?: string; 
   borderRadius?: string; 
@@ -20,6 +22,10 @@ interface TextProps {
   width?: string; 
   height?: string; 
   border?: string; 
+  icon: MainImageType;
+  iconPosition: string;
+  hoverIconColor: string;
+  hoverBorder: string;
 }
 
 export default function Text({
@@ -29,8 +35,8 @@ export default function Text({
   backgroundColor,
   fontFamily,
   letterSpacing,
-  textTransform,
-  textAlign, 
+  textTransform, 
+  textAlign,    
   padding,
   margin,
   borderRadius, 
@@ -39,11 +45,15 @@ export default function Text({
   hoverTextColor, 
   width,
   height,
-  border
+  border,
+  iconPosition,
+  icon,
+  hoverIconColor,
+  hoverBorder,
 }: TextProps) {
   // Safeguard to handle undefined or invalid size
   const [desktop, tablet, mobile] = size
-    ? size.split(',').map(value => value.trim())
+    ? size.split('|').map(value => value.trim())
     : ['16', '14', '12']; // Default values for SSR and CSR
 
   // Parse padding shorthand for desktop, tablet, and mobile
@@ -67,10 +77,22 @@ export default function Text({
   // Parse letterSpacing for desktop, tablet, and mobile
   const [desktopLetterSpacing, tabletLetterSpacing, mobileLetterSpacing] = letterSpacing
     ? letterSpacing.split('|').map(value => value.trim())
-    : ['0px', '0px', '0px']; // Default values
+    : ['0', '0', '0']; // Default values
+
+  // Parse width for desktop, tablet, and mobile
+  const [desktopWidth, tabletWidth, mobileWidth] = width
+    ? width.split('|').map(value => value.trim())
+    : ['auto', 'auto', 'auto']; // Default values
+
+  // Parse height for desktop, tablet, and mobile
+  const [desktopHeight, tabletHeight, mobileHeight] = height
+    ? height.split('|').map(value => value.trim())
+    : ['auto', 'auto', 'auto']; // Default values
+  
+  const mediaUrl = icon?.fields?.file?.url;
 
   return (
-    <div>
+    <div >
       {text && (
         <Styles.Text
           $mobile={mobile}
@@ -78,14 +100,15 @@ export default function Text({
           $desktop={desktop}
           $hoverBackgroundColor={hoverBackgroundColor} 
           $hoverTextColor={hoverTextColor}
+          $hoverBorder={hoverBorder} 
           $color={color}
           $backgroundColor={backgroundColor} 
           $fontFamily={fontFamily}
           $desktopLetterSpacing={desktopLetterSpacing}
           $tabletLetterSpacing={tabletLetterSpacing}
           $mobileLetterSpacing={mobileLetterSpacing}
-          $textTransform={textTransform}
-          $textAlign={textAlign} 
+          $textTransform={textTransform} 
+          $textAlign={textAlign}        
           // Desktop padding
           $desktopPaddingTop={desktopPaddingTop}
           $desktopPaddingRight={desktopPaddingRight}
@@ -116,13 +139,34 @@ export default function Text({
           $mobileMarginRight={mobileMarginRight}
           $mobileMarginBottom={mobileMarginBottom}
           $mobileMarginLeft={mobileMarginLeft}
-          $borderRadius={borderRadius} 
-          $backdropFilter={backdropFilter} 
-          $width={width} 
-          $height={height}
+          // Border
           $border={border}
+          // Width
+          $desktopWidth={desktopWidth}
+          $tabletWidth={tabletWidth}
+          $mobileWidth={mobileWidth}
+          // Height
+          $desktopHeight={desktopHeight}
+          $tabletHeight={tabletHeight}
+          $mobileHeight={mobileHeight}
+          $borderRadius={borderRadius} 
+          $backdropFilter={backdropFilter}
+          // Icon properties
+          $hoverIconColor={hoverIconColor}
+
         >
-          {text}
+          <div style={{ display: 'flex', flexDirection: iconPosition === 'Left' ? 'row-reverse' : 'row', alignItems: 'center', justifyContent: 'center', gap: '5px' }}>
+          {text}  
+          {icon && 
+          <ContentfulImage
+            alt={icon?.fields.title || ""}
+            width={icon?.fields.file?.details.image?.width || 800}
+            height={icon?.fields.file?.details.image?.height || 600}
+            src={mediaUrl}
+            priority
+          />
+          }
+          </div>
         </Styles.Text>
       )}
     </div>
